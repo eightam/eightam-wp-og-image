@@ -84,6 +84,20 @@ require_once __DIR__ . '/includes/seo.php';
 require_once __DIR__ . '/includes/rest.php';
 require_once __DIR__ . '/includes/updater.php';
 
+add_action( 'init', __NAMESPACE__ . '\\i18n', 1 );
+/**
+ * One German translation (Swiss spelling) for every de_* locale. WordPress
+ * 6.5+ reads languages/eightam-og-image-de_CH.l10n.php; there is no .mo.
+ */
+function i18n(): void {
+	$locale = determine_locale();
+	if ( str_starts_with( $locale, 'de' ) ) {
+		load_textdomain( 'eightam-og-image', __DIR__ . '/languages/eightam-og-image-de_CH.mo', $locale );
+	} else {
+		load_plugin_textdomain( 'eightam-og-image', false, dirname( plugin_basename( FILE ) ) . '/languages' );
+	}
+}
+
 if ( is_admin() ) {
 	require_once __DIR__ . '/includes/admin.php';
 	require_once __DIR__ . '/includes/settings-page.php';

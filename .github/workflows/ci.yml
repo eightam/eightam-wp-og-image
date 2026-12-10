@@ -34,5 +34,8 @@ jobs:
       - name: Tests
         run: php tests/run.php
 
+      - name: Translations (de_CH)
+        run: php tests/i18n.php
+
       - name: Manifest builds
         run: node scripts/build-manifest.mjs > /dev/null
