@@ -47,7 +47,27 @@ function editor_assets(): void {
 		) . ';',
 		'before'
 	);
-	wp_set_script_translations( 'eightam-og-image-editor', 'eightam-og-image' );
+	wp_add_inline_script( 'eightam-og-image-editor', script_translations(), 'before' );
+}
+
+/**
+ * The plugin's loaded translations, handed to wp.i18n for the editor script,
+ * so the .l10n.php file is the only translation file and there are no JSON
+ * files to build.
+ */
+function script_translations(): string {
+	$data = array(
+		'' => array(
+			'domain' => 'eightam-og-image',
+			'lang'   => determine_locale(),
+		),
+	);
+	$translations = get_translations_for_domain( 'eightam-og-image' );
+	foreach ( $translations->entries as $entry ) {
+		$key          = ( $entry->context ? $entry->context . "\4" : '' ) . $entry->singular;
+		$data[ $key ] = $entry->translations;
+	}
+	return 'wp.i18n.setLocaleData(' . wp_json_encode( $data ) . ', "eightam-og-image");';
 }
 
 add_action( 'admin_notices', __NAMESPACE__ . '\\notice' );
