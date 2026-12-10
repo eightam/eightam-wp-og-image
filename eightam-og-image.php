@@ -85,15 +85,21 @@ require_once __DIR__ . '/includes/rest.php';
 require_once __DIR__ . '/includes/updater.php';
 
 add_action( 'init', __NAMESPACE__ . '\\i18n', 1 );
+add_action( 'change_locale', __NAMESPACE__ . '\\i18n' );
 /**
  * One German translation (Swiss spelling) for every de_* locale. WordPress
  * 6.5+ reads languages/eightam-og-image-de_CH.l10n.php; there is no .mo.
+ * Runs again on change_locale, so a card drawn in a post's own language
+ * (in_locale()) gets German labels too.
+ *
+ * @param string $locale Locale switched to; empty on init.
  */
-function i18n(): void {
-	$locale = determine_locale();
+function i18n( $locale = '' ): void {
+	$locale = is_string( $locale ) && '' !== $locale ? $locale : determine_locale();
 	if ( str_starts_with( $locale, 'de' ) ) {
+		unload_textdomain( 'eightam-og-image', true );
 		load_textdomain( 'eightam-og-image', __DIR__ . '/languages/eightam-og-image-de_CH.mo', $locale );
-	} else {
+	} elseif ( ! doing_action( 'change_locale' ) ) {
 		load_plugin_textdomain( 'eightam-og-image', false, dirname( plugin_basename( FILE ) ) . '/languages' );
 	}
 }
