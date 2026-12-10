@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.6.0](https://github.com/eightam/eightam-wp-og-image/compare/v1.5.0...v1.6.0) (2026-12-10)
+
+
+### Features
+
+* **i18n:** German (de_CH) translation for 8am OG Image ([41aafc6](https://github.com/eightam/eightam-wp-og-image/commit/41aafc6be623ab8e8319f8035cd94c8975e0e0ac))
+
+
+### Bug Fixes
+
+* **i18n:** German card labels when a card is drawn in a post's own locale ([437b9ce](https://github.com/eightam/eightam-wp-og-image/commit/437b9ce1b49ac2a2544966f657122605edefa57b))
+
 ## [1.5.0](https://github.com/eightam/eightam-wp-og-image/compare/v1.4.1...v1.5.0) (2026-11-27)
 
 
